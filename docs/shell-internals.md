@@ -419,7 +419,8 @@ Two build-system rules keep this working:
   gate deps on Kconfig); an unreferenced static lib is dead-stripped.
 - **The TTFs must be raw.** `scripts/lcd-fonts.py` (invoked by
   `spangap_lcd_fonts()`) subsets with fonttools' `pyftsubset` — UI faces to
-  Latin + punctuation, mono to Latin + U+2500–259F box/blocks + TUI
+  Latin + punctuation + a few math signs (− √ π ⁻ ʸ ˣ ₂), mono to Latin +
+  U+2500–259F box/blocks + TUI
   arrows/shapes, hints kept, no `--flavor` so the output is uncompressed and
   mmaps in place (`symbols.ttf` is already exactly the `LV_SYMBOL_*` set and is
   copied verbatim). Best-effort by design: without importable fontTools it

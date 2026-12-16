@@ -665,7 +665,8 @@ The faces are subset at build time by the `spangap_lcd_fonts()` CMake helper
 (no arguments needed; `SRC_DIR` swaps in different faces of the same names),
 which runs [`scripts/lcd-fonts.py`](esp-idf/scripts/lcd-fonts.py) over the
 checked-in sources in [`fonts/`](esp-idf/fonts). The subsets — Latin +
-punctuation for UI, Latin + box-drawing/block-elements/TUI shapes for MONO —
+punctuation + the math signs `− √ π ⁻ ʸ ˣ ₂` for UI, Latin +
+box-drawing/block-elements/TUI shapes for MONO —
 total ≈150 KB in `/fixed` (ui 47 KB, ui-semibold 52 KB, mono 39 KB, symbols
 10 KB).
 

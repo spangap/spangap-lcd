@@ -51,7 +51,10 @@ UI_UNICODES = (
     "U+201C-201D,"   # curly double quotes
     "U+2022,"        # bullet
     "U+2026,"        # ellipsis
-    "U+20AC"         # euro
+    "U+20AC,"        # euro
+    # Math notation beyond Latin-1's × ÷ ± ² ³ ¹: x⁻¹, xʸ, eˣ, log₂, π, the
+    # true minus and the radical.
+    "U+02B8,U+02E3,U+03C0,U+207B,U+2082,U+2212,U+221A"
 )
 # The terminal face carries the letters the keyboard can type, Latin Extended-A
 # included: a keyboard whose long-press chooser offers a character the terminal
