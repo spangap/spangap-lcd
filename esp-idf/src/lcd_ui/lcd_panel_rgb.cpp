@@ -435,30 +435,25 @@ static bool s_edgeNeg = kPclkNeg;   /* what `panel edge` has made of it since */
 
 static void cliPanel(const char* args) {
     if (cliWantsHelp(args)) {
-        cliPrintf("%-*s RGB panel: test card, live pclk/drive, timing\n",
-                  CLI_HELP_COL, "panel [test|pclk|drive|restart|fill|bits|restore]");
-        if (args && args[0] == '-') {          /* -h / --help: the long form */
-            cliPrintf("%-*s the test card: bars, ramps, 1px grids, data lines\n",
-                      CLI_HELP_COL, "panel test");
-            cliPrintf("%-*s which clock edge the glass latches on (ghosting)\n",
-                      CLI_HELP_COL, "panel edge <0|1>");
-            cliPrintf("%-*s begin a frame cleanly: the way back from lost sync\n",
-                      CLI_HELP_COL, "panel restart");
-            cliPrintf("%-*s pixel clock, from the next vsync\n",
-                      CLI_HELP_COL, "panel pclk <MHz>");
-            cliPrintf("%-*s frame rate, by stretching the blanking\n",
-                      CLI_HELP_COL, "panel fps <n>");
-            cliPrintf("%-*s hold the CPU at max while the screen is on\n",
-                      CLI_HELP_COL, "panel cpu <0|1>");
-            cliPrintf("%-*s drive strength of all 20 pins (2 = default)\n",
-                      CLI_HELP_COL, "panel drive <0-3>");
-            cliPrintf("%-*s flood the glass with one RGB565 value\n",
-                      CLI_HELP_COL, "panel fill <hex>");
-            cliPrintf("%-*s one stripe per data line, bit 0 at the left\n",
-                      CLI_HELP_COL, "panel bits");
-            cliPrintf("%-*s hand the screen back to the UI\n",
-                      CLI_HELP_COL, "panel restore");
+        if (args[0] != '-') {
+            cliPrintf("%-*s RGB panel timing; test card; live pclk/fps/edge/drive\n",
+                      CLI_HELP_COL, "panel [...]");
+            return;
         }
+        cliPrintf("usage: panel [<verb>]\n");
+        cliPrintf("  %-11s %s\n", "(none)",      "glass/display size and turn, pclk, edge, timing,");
+        cliPrintf("  %-11s %s\n", "",            "draw strip, bounce, drive, cpu pin");
+        cliPrintf("  %-11s %s\n", "test",        "the test card: bars, ramps, 1px grids, data lines");
+        cliPrintf("  %-11s %s\n", "bits",        "one stripe per data line, bit 0 at the left");
+        cliPrintf("  %-11s %s\n", "fill <hex>",  "flood the glass with one RGB565 value");
+        cliPrintf("  %-11s %s\n", "restore",     "hand the screen back to the UI (a touch does too)");
+        cliPrintf("  %-11s %s\n", "restart",     "begin a frame cleanly: the way back from lost sync");
+        cliPrintf("  %-11s %s\n", "pclk <MHz>",  "pixel clock, 2-30 MHz; restarts the transmission");
+        cliPrintf("  %-11s %s\n", "fps <n>",     "frame rate, by stretching the blanking");
+        cliPrintf("  %-11s %s\n", "edge <0|1>",  "latch on the rising (0) or falling (1) clock edge;");
+        cliPrintf("  %-11s %s\n", "",            "the knob for ghosting");
+        cliPrintf("  %-11s %s\n", "drive <0-3>", "drive strength of all 20 pins (2 = default)");
+        cliPrintf("  %-11s %s\n", "cpu <0|1>",   "hold the CPU at max while the screen is on");
         return;
     }
     unsigned v = 0;

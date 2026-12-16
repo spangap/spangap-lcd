@@ -526,16 +526,19 @@ static void touchCtlBringup(void) {
  * mid-answer. */
 static void cliTouch(const char* args) {
     if (cliWantsHelp(args)) {
-        cliPrintf("%-*s touch controller: the INT line, the reads, the live point\n",
-                  CLI_HELP_COL, "touch [watch [s]]");
-        if (args && args[0] == '-') {          /* -h / --help: the long form */
-            cliPrintf("%-*s follow the live point for a few seconds\n",
-                      CLI_HELP_COL, "touch watch [s]");
-            cliPrintf("%-*s read the part's own registers (hex address)\n",
-                      CLI_HELP_COL, "touch reg <addr> [n]");
-            cliPrintf("%-*s write one byte to one of them\n",
-                      CLI_HELP_COL, "touch poke <addr> <byte>");
+        if (args[0] != '-') {
+            cliPrintf("%-*s touch controller: INT line, reads; watch/reg/poke\n",
+                      CLI_HELP_COL, "touch [...]");
+            return;
         }
+        cliPrintf("usage: touch [watch [<s>] | reg <addr> [<n>] | poke <addr> <byte>]\n");
+        cliPrintf("  %-18s %s\n", "(none)",            "part and bus, INT pin edges, poll rate, reads/failed/");
+        cliPrintf("  %-18s %s\n", "",                  "with a finger (GT911: id, config, status)");
+        cliPrintf("  %-18s %s\n", "watch [<s>]",       "status, then follow the live point 1-4 s (default 3)");
+        cliPrintf("  %-18s %s\n", "reg <addr> [<n>]",  "read 1-32 bytes (default 1) of the part's registers;");
+        cliPrintf("  %-18s %s\n", "",                  "<addr> in hex");
+        cliPrintf("  %-18s %s\n", "poke <addr> <byte>", "write one byte to one of them, both hex (RAM only:");
+        cliPrintf("  %-18s %s\n", "",                  "a power cycle undoes it)");
         return;
     }
     if (!s_tp) {

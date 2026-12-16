@@ -337,18 +337,18 @@ void lcdPanelBlit(const lv_area_t* area, const void* px) {
  * link carrying a picture at all, independently of anything LVGL drew. */
 static void cliPanel(const char* args) {
     if (cliWantsHelp(args)) {
-        cliPrintf("%-*s DSI panel: link settings, test bars\n",
-                  CLI_HELP_COL, "panel [bars|hbars|restore|off|on]");
-        if (args && args[0] == '-') {
-            cliPrintf("%-*s vertical colour bars from the DPI engine itself\n",
-                      CLI_HELP_COL, "panel bars");
-            cliPrintf("%-*s horizontal colour bars, the same way\n",
-                      CLI_HELP_COL, "panel hbars");
-            cliPrintf("%-*s hand the screen back to the UI\n",
-                      CLI_HELP_COL, "panel restore");
-            cliPrintf("%-*s the DCS display-off / display-on pair\n",
-                      CLI_HELP_COL, "panel off|on");
+        if (args[0] != '-') {
+            cliPrintf("%-*s DSI panel link settings; test bars; display off/on\n",
+                      CLI_HELP_COL, "panel [...]");
+            return;
         }
+        cliPrintf("usage: panel [bars|hbars|restore|off|on]\n");
+        cliPrintf("  %-8s %s\n", "(none)",   "glass/display size and turn, lanes, clocks, timing,");
+        cliPrintf("  %-8s %s\n", "",         "draw strip, init sequence length");
+        cliPrintf("  %-8s %s\n", "bars",     "vertical colour bars from the DPI engine itself");
+        cliPrintf("  %-8s %s\n", "hbars",    "horizontal colour bars, the same way");
+        cliPrintf("  %-8s %s\n", "restore",  "hand the screen back to the UI (a touch does too)");
+        cliPrintf("  %-8s %s\n", "off | on", "the DCS display-off / display-on pair");
         return;
     }
     if (args && (!strncmp(args, "bars", 4) || !strncmp(args, "hbars", 5))) {
