@@ -464,7 +464,9 @@ applies it on the lcd task, so writing the key directly (browser, CLI) has the
 identical effect.
 
 **The boot splash.** The panel comes up on the firmware's name
-(`CONFIG_SPANGAP_FW_NAME`) over "Loading...", centred on an opaque layer, and
+(`CONFIG_SPANGAP_FW_NAME`) over its release (`stable 20260814130700`: catalogue
+and stamp, left out for an image from outside a catalogue run) and "Loading...",
+centred on an opaque layer, and
 holds it until the device is assembled: the screen lights on the splash, not on a
 launcher that is still filling in. Two things have to happen before it goes — the
 boot walk must be complete (`sys.boot_complete`, so every straddle has had its

@@ -13,6 +13,10 @@
  * behind it — everything, whatever order those were created in. It takes clicks
  * rather than letting them through to a shell that is not ready for them.
  *
+ * Under the name sits the release, "<catalogue> <stamp>", so a freshly flashed
+ * unit says which build it is coming up on; an image from outside a catalogue
+ * run has none and the line is left out.
+ *
  * The dismissal is lcd_lvgl.cpp's boot reveal, which waits for the boot walk to
  * finish AND the icon loads to go quiet before fading this out — so the launcher
  * is complete the moment it is first seen.
@@ -24,6 +28,7 @@
 #include "lcd_internal.h"
 
 #include "sdkconfig.h"      /* CONFIG_SPANGAP_FW_NAME — whose boot this is */
+#include "spangap.h"        /* spangapReleaseLine — which build of it */
 
 namespace {
 
@@ -60,6 +65,15 @@ void lcdSplashShow(void) {
     lv_obj_set_style_text_align(name, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_style_text_font(name, lcdFont(LcdFace::UI_BOLD, lcdPx(34)), 0);
     lv_obj_set_style_text_color(name, lv_color_white(), 0);
+
+    char release[64];
+    spangapReleaseLine(release, sizeof release);
+    if (release[0]) {
+        lv_obj_t* rel = lv_label_create(ov);
+        lv_label_set_text(rel, release);
+        lv_obj_set_style_text_font(rel, lcdFont(LcdFace::UI, lcdPx(20)), 0);
+        lv_obj_set_style_text_color(rel, lv_color_white(), 0);
+    }
 
     lv_obj_t* sub = lv_label_create(ov);
     lv_label_set_text(sub, "Loading...");

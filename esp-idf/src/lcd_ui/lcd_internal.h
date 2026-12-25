@@ -151,7 +151,7 @@ void        lcdBootWalkDone(void);
  *  lcdSplashShow, which is the only caller that should. */
 void        lcdBootSplashLit(void);
 
-/** The boot splash — the firmware's name over "Loading...", covering the shell
+/** The boot splash — the firmware's name and release over "Loading...", covering the shell
  *  while it assembles (splash.cpp). Shown before the shell is built; dismissed by
  *  the boot reveal, which is what decides the launcher is worth looking at. */
 void        lcdSplashShow(void);
